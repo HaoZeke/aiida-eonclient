@@ -1,0 +1,18 @@
+[workspace]
+name = "aiida-eonclient"
+channels = ["conda-forge"]
+platforms = ["linux-64", "linux-aarch64", "osx-arm64"]
+
+# CI tests on Python 3.8 against aiida-core 1.x, which pip installs from
+# setup.json; postgresql backs the pgtest database the test suite uses.
+[dependencies]
+python = "3.8.*"
+pip = "*"
+postgresql = "*"
+pre-commit = "*"
+
+[tasks]
+install = "pip install -e '.[testing,pre-commit,docs]' && reentry scan -r aiida"
+test = { cmd = "py.test --cov aiida_eonclient --cov-append .", depends-on = ["install"] }
+lint = { cmd = "pre-commit run --all-files", depends-on = ["install"] }
+docs = { cmd = "make", cwd = "docs", depends-on = ["install"] }
