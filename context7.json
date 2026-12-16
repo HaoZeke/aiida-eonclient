@@ -1,0 +1,25 @@
+{
+  "projectTitle": "aiida-eonclient",
+  "description": "AiiDA plugin for running eOn C++ client jobs (minimization, saddle search, NEB, dynamics) via AiiDA workflows.",
+  "folders": [
+    "docs",
+    "src",
+    "examples"
+  ],
+  "excludeFolders": [
+    ".git",
+    ".pixi",
+    "build",
+    "dist",
+    "tests",
+    "__pycache__"
+  ],
+  "excludeFiles": [
+    "pixi.lock",
+    "uv.lock"
+  ],
+  "rules": [
+    "Load calculations through AiiDA plugin entry points (eonclient.*).",
+    "Keep input parameters aligned with eOn config.ini sections and keys."
+  ]
+}
