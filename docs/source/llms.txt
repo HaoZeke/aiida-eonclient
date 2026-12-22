@@ -1,14 +1,14 @@
 # aiida-eonclient
 
-> Legacy AiiDA 1.x plugin for running the C++ eOn client core (`eonclient`) in potential energy surface exploration workflows.
+> Old name of aiida-eon, the AiiDA 2 plugin for eOn. This package registers the classes of aiida-eon under the name `eonclient`.
 
 - Repo: https://github.com/HaoZeke/aiida-eonclient
 - Docs: https://aiida-eonclient.readthedocs.io/
-- Modern AiiDA 2.x successor: https://github.com/HaoZeke/aiida-eon
+- Plugin: https://github.com/HaoZeke/aiida-eon
 
 ## Entry Points
 
-- `aiida.data`: `eonclient = aiida_eonclient.data:DiffParameters`
-- `aiida.calculations`: `eonclient = aiida_eonclient.calculations:DiffCalculation`
-- `aiida.parsers`: `eonclient = aiida_eonclient.parsers:DiffParser`
+- `aiida.calculations`: `eonclient = aiida_eonclient.calculations:EonCalculation`
+- `aiida.parsers`: `eonclient = aiida_eonclient.parsers:EonParser`
+- `aiida.data`: `eonclient = aiida_eonclient.data:ConData`
 - `aiida.cmdline.data`: `eonclient = aiida_eonclient.cli:data_cli`
