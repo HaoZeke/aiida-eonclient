@@ -1,8 +1,7 @@
-# -*- coding: utf-8 -*-
-"""
-aiida_eonclient
+"""Old name of aiida-eon, the AiiDA plugin for eOn.
 
-AiiDA plugin to work with the CPP eOn core for potential energy surface exploration
+The entry points of this package are called ``eonclient``. They load the
+calculation, the parser, the data type and the ``verdi`` commands of aiida-eon.
 """
 
-__version__ = '0.1.0a0'
+__version__ = "0.1.0a0"

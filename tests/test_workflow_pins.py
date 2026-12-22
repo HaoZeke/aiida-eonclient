@@ -21,8 +21,8 @@ def test_workflows_pin_actions_to_full_shas():
             if ref.startswith("./"):
                 continue
             if not SHA_RE.match(ref):
-                unpinned.append("{}:{}: {}".format(wf.name, lineno, ref))
-    assert not unpinned, "Unpinned GitHub Actions refs: {}".format(unpinned)
+                unpinned.append(f"{wf.name}:{lineno}: {ref}")
+    assert not unpinned, f"Unpinned GitHub Actions refs: {unpinned}"
 
 
 def test_docs_seo_assets_exist():

@@ -3,16 +3,19 @@ name = "aiida-eonclient"
 channels = ["conda-forge"]
 platforms = ["linux-64", "linux-aarch64", "osx-arm64"]
 
-# CI tests on Python 3.8 against aiida-core 1.x, which pip installs from
-# setup.json; postgresql backs the pgtest database the test suite uses.
 [dependencies]
-python = "3.8.*"
-pip = "*"
-postgresql = "*"
+python = ">=3.11,<3.13"
+# The tests run eonclient.
+eon = ">=2.14"
 pre-commit = "*"
 
+[pypi-dependencies]
+aiida-eonclient = { path = ".", editable = true, extras = ["tests", "docs"] }
+# Not from conda-forge: the package there needs importlib-metadata, and the
+# version it brings is newer than aiida-core allows.
+build = "*"
+
 [tasks]
-install = "pip install -e '.[testing,pre-commit,docs]' && reentry scan -r aiida"
-test = { cmd = "py.test --cov aiida_eonclient --cov-append .", depends-on = ["install"] }
-lint = { cmd = "pre-commit run --all-files", depends-on = ["install"] }
-docs = { cmd = "make", cwd = "docs", depends-on = ["install"] }
+test = "pytest"
+lint = "pre-commit run --all-files"
+docs = "sphinx-build -nW docs/source docs/build/html"
