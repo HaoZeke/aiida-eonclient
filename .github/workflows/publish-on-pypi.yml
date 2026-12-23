@@ -3,11 +3,10 @@ name: Publish on PyPI
 permissions:
   contents: read
 
-on:
-  push:
-    tags:
-      # After vMajor.Minor.Patch _anything_ is allowed (without "/") !
-      - v[0-9]+.[0-9]+.[0-9]+*
+# Only by hand, because an upload cannot be taken back. A run on anything but a
+# version tag does nothing:
+#   gh workflow run publish-on-pypi.yml --ref vX.Y.Z
+on: workflow_dispatch
 
 jobs:
   build:
