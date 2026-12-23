@@ -1,18 +1,58 @@
-[tool.pylint.format]
-max-line-length = 125
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
 
-[tool.pylint.messages_control]
-disable = [
-    "too-many-ancestors",
-    "invalid-name",
-    "duplicate-code",
+[project]
+name = "aiida-eonclient"
+description = "Old name of aiida-eon, the AiiDA plugin for eOn"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Rohit Goswami", email = "rog32@hi.is" }]
+requires-python = ">=3.11"
+dynamic = ["version"]
+classifiers = [
+    "Framework :: AiiDA",
+    "Intended Audience :: Science/Research",
+    "Natural Language :: English",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Chemistry",
 ]
+dependencies = ["aiida-eon>=0.3.2"]
+
+[project.optional-dependencies]
+tests = ["ase", "pytest>=7"]
+docs = ["sphinx", "myst-parser", "sphinx-rtd-theme"]
+
+[project.urls]
+Homepage = "https://github.com/HaoZeke/aiida-eonclient"
+Successor = "https://github.com/HaoZeke/aiida-eon"
+
+# The targets are the modules of this package, not those of aiida-eon. AiiDA
+# names the type of a stored node after the entry point whose target is the
+# module of the class, so nodes keep the names of aiida-eon and can be loaded
+# without this package.
+[project.entry-points."aiida.calculations"]
+eonclient = "aiida_eonclient.calculations:EonCalculation"
+
+[project.entry-points."aiida.parsers"]
+eonclient = "aiida_eonclient.parsers:EonParser"
+
+[project.entry-points."aiida.data"]
+eonclient = "aiida_eonclient.data:ConData"
+
+[project.entry-points."aiida.cmdline.data"]
+eonclient = "aiida_eonclient.cli:data_cli"
+
+[tool.setuptools]
+packages = ["aiida_eonclient"]
+
+[tool.setuptools.dynamic]
+version = { attr = "aiida_eonclient.__version__" }
 
 [tool.pytest.ini_options]
-python_files = "test_*.py example_*.py"
+testpaths = ["tests"]
 filterwarnings = [
     "ignore::DeprecationWarning:aiida:",
     "ignore::DeprecationWarning:plumpy:",
-    "ignore::DeprecationWarning:django:",
-    "ignore::DeprecationWarning:yaml:",
 ]

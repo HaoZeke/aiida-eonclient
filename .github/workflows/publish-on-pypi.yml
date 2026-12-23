@@ -23,16 +23,15 @@ jobs:
       with:
         locked: true
 
-    - name: Install package in locked environment
-      run: pixi run pip install --no-deps --no-build-isolation -e .
-
     - name: Assert package version
       env:
-        TAG_VERSION: ${{ github.ref }}
-      run: pixi run python ./.github/check_version.py
+        TAG: ${{ github.ref_name }}
+      run: |
+        version=$(pixi run python -c 'import aiida_eonclient; print(aiida_eonclient.__version__)')
+        test "$TAG" = "v$version"
 
-    - name: Build source distribution
-      run: pixi run python ./setup.py sdist
+    - name: Build source distribution and wheel
+      run: pixi run python -m build
 
     - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
       with:

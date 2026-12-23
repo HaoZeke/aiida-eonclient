@@ -1,10 +1,9 @@
 {
   "projectTitle": "aiida-eonclient",
-  "description": "AiiDA plugin for running eOn C++ client jobs (minimization, saddle search, NEB, dynamics) via AiiDA workflows.",
+  "description": "Old name of aiida-eon, the AiiDA plugin for eOn. Registers the classes of aiida-eon under the name eonclient.",
   "folders": [
     "docs",
-    "src",
-    "examples"
+    "aiida_eonclient"
   ],
   "excludeFolders": [
     ".git",
@@ -19,7 +18,7 @@
     "uv.lock"
   ],
   "rules": [
-    "Load calculations through AiiDA plugin entry points (eonclient.*).",
-    "Keep input parameters aligned with eOn config.ini sections and keys."
+    "Use aiida-eon and its entry points (eon, eon.con) in new code.",
+    "CalculationFactory('eonclient') returns the EonCalculation of aiida-eon."
   ]
 }
