@@ -10,12 +10,21 @@ eon = ">=2.14"
 pre-commit = "*"
 
 [pypi-dependencies]
-aiida-eonclient = { path = ".", editable = true, extras = ["tests", "docs"] }
-# Not from conda-forge: the package there needs importlib-metadata, and the
-# version it brings is newer than aiida-core allows.
-build = "*"
+aiida-eonclient = { path = ".", editable = true, extras = ["tests"] }
 
 [tasks]
 test = "pytest"
 lint = "pre-commit run --all-files"
-docs = "sphinx-build -nW docs/source docs/build/html"
+
+[feature.docs.dependencies]
+emacs = ">=30"
+python = ">=3.12"
+
+[feature.docs.pypi-dependencies]
+meerkat-stats = { git = "https://github.com/TurtleTech-ehf/meerkat", tag = "v0.10.0", extras = ["site"] }
+
+[feature.docs.tasks]
+docbld = "sphinx-build -W --keep-going docs/source docs/build"
+
+[environments]
+docs = { features = ["docs"], no-default-feature = true }

@@ -45,7 +45,7 @@ needs it.
 ```shell
 pixi run test   # runs eonclient in a temporary AiiDA profile
 pixi run lint
-pixi run docs
+pixi run -e docs docbld
 ```
 
 ## License
