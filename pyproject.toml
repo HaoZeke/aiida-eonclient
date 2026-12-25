@@ -22,7 +22,6 @@ dependencies = ["aiida-eon>=0.3.2"]
 
 [project.optional-dependencies]
 tests = ["ase", "pytest>=7"]
-docs = ["sphinx", "myst-parser", "sphinx-rtd-theme"]
 
 [project.urls]
 Homepage = "https://github.com/HaoZeke/aiida-eonclient"
